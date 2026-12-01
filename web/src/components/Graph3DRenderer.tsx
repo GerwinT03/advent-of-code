@@ -61,14 +61,14 @@ function Node({
         <sphereGeometry args={[radius, 32, 32]} />
         <meshStandardMaterial
           color={color}
-          emissive={highlighted ? "#fbbf24" : color}
+          emissive={highlighted ? "#ffff66" : color}
           emissiveIntensity={highlighted ? 0.5 : 0.1}
         />
       </mesh>
       {highlighted && (
         <mesh>
           <sphereGeometry args={[radius + 0.08, 32, 32]} />
-          <meshBasicMaterial color="#fbbf24" transparent opacity={0.3} />
+          <meshBasicMaterial color="#ffff66" transparent opacity={0.3} />
         </mesh>
       )}
       {label && (
@@ -102,7 +102,7 @@ function Edge({
   return (
     <Line
       points={points}
-      color={highlighted ? "#fbbf24" : "#6b7280"}
+      color={highlighted ? "#ffff66" : "#4a4a7a"}
       lineWidth={highlighted ? 4 : 2}
       opacity={highlighted ? 1 : 0.7}
       transparent
@@ -155,7 +155,7 @@ export function Graph3DRenderer({ data, frameIndex }: Props) {
 
   return (
     <>
-      <div className="bg-gray-950 rounded-lg border border-gray-800 overflow-hidden">
+      <div className="overflow-hidden rounded-md border border-line bg-aoc-darker">
         <Canvas
           camera={{ position: [12, 8, 12], fov: 50 }}
           style={{ height: 450 }}
@@ -200,11 +200,11 @@ export function Graph3DRenderer({ data, frameIndex }: Props) {
           />
 
           {/* Grid helper for reference */}
-          <gridHelper args={[20, 20, "#333", "#222"]} position={[0, -6, 0]} />
+          <gridHelper args={[20, 20, "#3a3a6a", "#26264a"]} position={[0, -6, 0]} />
         </Canvas>
       </div>
       {frame.action && (
-        <div className="mt-2 text-xs text-gray-300">
+        <div className="mt-2 text-xs text-ink">
           <p>{frame.action}</p>
         </div>
       )}

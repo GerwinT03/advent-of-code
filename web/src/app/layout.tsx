@@ -1,9 +1,19 @@
 import type { Metadata } from "next";
+import { Source_Code_Pro } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 
+const sourceCodePro = Source_Code_Pro({
+  subsets: ["latin"],
+  variable: "--font-source-code-pro",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
-  title: "Advent of Code Solutions",
+  title: {
+    default: "Advent of Code Solutions",
+    template: "%s · Advent of Code Solutions",
+  },
   description: "My solutions for Advent of Code",
 };
 
@@ -13,7 +23,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className={sourceCodePro.variable}>
       <body className="min-h-screen antialiased">
         <Script
           src="https://umami.gerwint.live/script.js"

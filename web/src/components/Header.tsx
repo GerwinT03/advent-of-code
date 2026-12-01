@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { Star, TreePine, ChevronDown } from "lucide-react";
+import { Star, TreePine } from "lucide-react";
 import { getYearConfig, getAvailableYears, defaultYear } from "@/lib/config";
+import { cn } from "@/lib/utils";
 
 interface HeaderProps {
   totalStars: number;
@@ -13,51 +14,46 @@ export function Header({ totalStars, year = defaultYear }: HeaderProps) {
   const maxStars = yearConfig?.maxStars ?? 50;
 
   return (
-    <header className="border-b border-gray-800 bg-aoc-darker/80 backdrop-blur-sm sticky top-0 z-50">
-      <div className="max-w-6xl mx-auto px-4 py-4">
-        <div className="flex items-center justify-between">
-          <Link href={`/${year}`} className="flex items-center gap-3 group">
-            <TreePine className="w-8 h-8 text-aoc-green group-hover:text-aoc-gold transition-colors" />
-            <div>
-              <h1 className="text-xl font-bold text-white">
-                Advent of Code{" "}
-                <span className="text-aoc-green">{year}</span>
-              </h1>
-              <p className="text-xs text-gray-500">My Solutions</p>
-            </div>
-          </Link>
-          <div className="flex items-center gap-4">
-            {/* Year Selector */}
-            {availableYears.length > 1 && (
-              <div className="relative group">
-                <button className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-gray-800/50 border border-gray-700 hover:border-gray-600 transition-colors">
-                  <span className="text-sm text-gray-300">{year}</span>
-                  <ChevronDown className="w-4 h-4 text-gray-400" />
-                </button>
-                <div className="absolute right-0 mt-1 py-1 bg-aoc-darker border border-gray-700 rounded-lg shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all z-50">
-                  {availableYears.map((y) => (
-                    <Link
-                      key={y}
-                      href={`/${y}`}
-                      className={`block px-4 py-2 text-sm hover:bg-gray-800 transition-colors ${
-                        y === year ? "text-aoc-green" : "text-gray-300"
-                      }`}
-                    >
-                      {y}
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            )}
-            {/* Stars Counter */}
-            <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-gray-800/50 border border-gray-700">
-              <Star className="w-4 h-4 fill-aoc-gold text-aoc-gold" />
-              <span className="text-sm font-medium text-aoc-gold">
-                {totalStars}
-              </span>
-              <span className="text-xs text-gray-500">/ {maxStars}</span>
-            </div>
+    <header className="sticky top-0 z-50 border-b border-line bg-aoc-darker/85 backdrop-blur-md">
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-6 gap-y-3 px-4 py-4">
+        <Link href={`/${year}`} className="group flex items-center gap-3">
+          <TreePine
+            className="h-8 w-8 text-aoc-green drop-shadow-[0_0_6px_rgb(0_204_0/0.45)] transition-colors group-hover:text-aoc-gold"
+            aria-hidden="true"
+          />
+          <div>
+            <h1 className="text-xl font-bold text-white">
+              Advent of Code <span className="text-aoc-green">{year}</span>
+            </h1>
+            <p className="text-xs text-muted group-hover:text-ink">My Solutions</p>
           </div>
+        </Link>
+        <div className="flex items-center gap-4">
+          {availableYears.length > 1 && (
+            <nav aria-label="Years" className="flex rounded-lg border border-line bg-surface/60 p-0.5">
+              {availableYears.map((y) => (
+                <Link
+                  key={y}
+                  href={`/${y}`}
+                  aria-current={y === year ? "page" : undefined}
+                  className={cn(
+                    "rounded-md px-2.5 py-1 text-sm transition-colors",
+                    y === year ? "bg-aoc-green/15 text-aoc-green" : "text-muted hover:text-white"
+                  )}
+                >
+                  {y}
+                </Link>
+              ))}
+            </nav>
+          )}
+          <p
+            className="flex items-center gap-2 rounded-full border border-aoc-gold/25 bg-aoc-gold/[0.06] px-3 py-1.5"
+            aria-label={`${totalStars} of ${maxStars} stars`}
+          >
+            <Star className="glow-star h-4 w-4 fill-aoc-gold text-aoc-gold" aria-hidden="true" />
+            <span className="text-sm font-medium text-aoc-gold">{totalStars}</span>
+            <span className="text-xs text-muted">/ {maxStars}</span>
+          </p>
         </div>
       </div>
     </header>

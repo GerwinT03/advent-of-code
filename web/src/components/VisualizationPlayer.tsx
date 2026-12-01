@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { VisualizationMeta } from "@/lib/solutions";
-import { Loader2, Pause, Play, RotateCw, StepForward, Box, Square } from "lucide-react";
+import { Loader2, Pause, Play, RotateCw, StepForward } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Graph3DRenderer } from "./Graph3DRenderer";
 
@@ -117,17 +117,17 @@ export function VisualizationPlayer({ year, day, visualization }: Props) {
   const totalFrames = data?.frames.length ?? 0;
 
   return (
-    <div className="rounded-xl border border-gray-800 bg-gray-900/40 p-4">
+    <div className="rounded-md border border-line bg-surface p-4">
       <div className="flex items-center justify-between gap-4 mb-3">
         <div>
-          <p className="text-sm text-gray-400">{visualization.title || "Visualization"}</p>
-          {visualization.description && <p className="text-xs text-gray-500">{visualization.description}</p>}
+          <p className="text-sm font-medium text-white">{visualization.title || "Visualization"}</p>
+          {visualization.description && <p className="mt-0.5 text-xs text-muted">{visualization.description}</p>}
         </div>
         {error && <span className="text-xs text-red-400">{error}</span>}
       </div>
 
       {!data && !error && (
-        <div className="flex items-center gap-2 text-sm text-gray-400">
+        <div className="flex items-center gap-2 text-sm text-muted">
           <Loader2 className="w-4 h-4 animate-spin" />
           Loading visualization…
         </div>
@@ -135,23 +135,23 @@ export function VisualizationPlayer({ year, day, visualization }: Props) {
 
       {data && (
         <>
-          <div className="flex items-center gap-2 mb-3">
+          <div className="mb-3 flex flex-wrap items-center gap-2">
             <button
-              className="p-2 rounded-lg bg-gray-800 hover:bg-gray-700 transition-colors"
+              type="button" className="rounded-md border border-line p-2 text-muted transition-colors hover:bg-surface-hover hover:text-white"
               onClick={() => setIsPlaying((p) => !p)}
               aria-label={isPlaying ? "Pause" : "Play"}
             >
               {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
             </button>
             <button
-              className="p-2 rounded-lg bg-gray-800 hover:bg-gray-700 transition-colors"
+              type="button" className="rounded-md border border-line p-2 text-muted transition-colors hover:bg-surface-hover hover:text-white"
               onClick={() => setFrameIndex((idx) => (idx + 1) % totalFrames)}
               aria-label="Step forward"
             >
               <StepForward className="w-4 h-4" />
             </button>
             <button
-              className="p-2 rounded-lg bg-gray-800 hover:bg-gray-700 transition-colors"
+              type="button" className="rounded-md border border-line p-2 text-muted transition-colors hover:bg-surface-hover hover:text-white"
               onClick={() => {
                 setFrameIndex(0);
                 setIsPlaying(false);
@@ -160,7 +160,7 @@ export function VisualizationPlayer({ year, day, visualization }: Props) {
             >
               <RotateCw className="w-4 h-4" />
             </button>
-            <div className="flex items-center gap-2 ml-4 text-xs text-gray-400">
+            <div className="flex items-center gap-2 text-xs text-muted sm:ml-4">
               <span>Speed</span>
               <input
                 type="range"
@@ -170,26 +170,28 @@ export function VisualizationPlayer({ year, day, visualization }: Props) {
                 value={speed}
                 onChange={(e) => setSpeed(Number(e.target.value))}
               />
-              <span>{delayMs}ms delay</span>
+              <span className="w-[12ch] whitespace-nowrap tabular-nums">{delayMs}ms delay</span>
             </div>
-            <div className="ml-auto flex items-center gap-3 text-xs text-gray-400">
+            <div className="ml-auto flex items-center gap-3 text-xs text-muted">
               {data.format === "graph-frames" && (
-                <button
-                  onClick={() => setView3D((v) => !v)}
-                  className={cn(
-                    "flex items-center gap-1 px-3 py-1.5 rounded-md transition-all duration-200 font-medium",
-                    "border border-gray-700 shadow-sm",
-                    view3D 
-                      ? "bg-blue-600 text-white border-blue-500 shadow-blue-500/20 shadow-md hover:bg-blue-700" 
-                      : "bg-gray-800 text-gray-300 hover:bg-gray-700 hover:text-white hover:border-gray-600"
-                  )}
-                  title={view3D ? "Switch to 2D view" : "Switch to 3D view"}
-                >
-                  {view3D ? <Box className="w-3.5 h-3.5" /> : <Square className="w-3.5 h-3.5" />}
-                  <span className="text-xs">{view3D ? "3D" : "2D"}</span>
-                </button>
+                <div role="group" aria-label="View" className="flex rounded-md border border-line p-0.5">
+                  {[false, true].map((is3D) => (
+                    <button
+                      key={is3D ? "3d" : "2d"}
+                      type="button"
+                      onClick={() => setView3D(is3D)}
+                      aria-pressed={view3D === is3D}
+                      className={cn(
+                        "rounded px-2.5 py-1 transition-colors",
+                        view3D === is3D ? "bg-surface-hover text-aoc-green" : "hover:text-white"
+                      )}
+                    >
+                      {is3D ? "3D" : "2D"}
+                    </button>
+                  ))}
+                </div>
               )}
-              <span>Frame {frameIndex + 1} / {totalFrames}</span>
+              <span className="tabular-nums">Frame {frameIndex + 1} / {totalFrames}</span>
             </div>
           </div>
 
@@ -206,7 +208,7 @@ export function VisualizationPlayer({ year, day, visualization }: Props) {
       )}
 
       {error && (
-        <p className="text-sm text-gray-400">
+        <p className="text-sm text-muted">
           Unable to load visualization. The file might be missing or in an unsupported format.
         </p>
       )}
@@ -236,7 +238,7 @@ function GridRenderer({ data, frameIndex }: { data: GridVisualizationData; frame
   return (
     <>
       <div
-        className="grid gap-1 bg-gray-950 p-3 rounded-lg border border-gray-800"
+        className="grid gap-1 rounded-md border border-line bg-aoc-darker p-3"
         style={{ gridTemplateColumns: `repeat(${maxCols}, minmax(0, 1fr))` }}
       >
         {cells.map((row, rIdx) =>
@@ -244,7 +246,7 @@ function GridRenderer({ data, frameIndex }: { data: GridVisualizationData; frame
             <div
               key={`${rIdx}-${cIdx}`}
               className={cn(
-                "aspect-square rounded-sm text-center text-xs font-mono flex items-center justify-center border border-gray-900/40",
+                "aspect-square rounded-sm text-center text-xs font-mono flex items-center justify-center border border-aoc-darker",
                 highlightClass(frame.position, rIdx, cIdx)
               )}
               style={cellStyle(cell, palette)}
@@ -255,11 +257,11 @@ function GridRenderer({ data, frameIndex }: { data: GridVisualizationData; frame
         )}
       </div>
       {frame.action && (
-        <div className="mt-2 text-xs text-gray-300 space-y-1">
+        <div className="mt-2 text-xs text-ink space-y-1">
           <p className="flex items-center gap-2">
             {frame.marker && (
               <span
-                className="inline-flex items-center justify-center w-5 h-5 rounded-sm border border-gray-800 text-[10px] font-mono"
+                className="inline-flex items-center justify-center w-5 h-5 rounded-sm border border-line text-[10px] font-mono"
                 style={cellStyle(frame.marker, palette)}
               >
                 {frame.marker}
@@ -384,7 +386,7 @@ function GraphRenderer({ data, frameIndex }: { data: GraphVisualizationData; fra
 
   return (
     <>
-      <div className="flex items-center gap-4 mb-2 text-xs text-gray-400">
+      <div className="mb-2 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-muted">
         <div className="flex items-center gap-2">
           <span>Zoom</span>
           <input
@@ -400,13 +402,13 @@ function GraphRenderer({ data, frameIndex }: { data: GraphVisualizationData; fra
         </div>
         <button
           onClick={resetView}
-          className="px-2 py-1 rounded bg-gray-800 hover:bg-gray-700 transition-colors"
+          type="button" className="rounded border border-line px-2 py-1 transition-colors hover:bg-surface-hover hover:text-white"
         >
           Reset View
         </button>
-        <span className="text-gray-500">Drag to pan</span>
+        <span>Drag to pan</span>
       </div>
-      <div className="bg-gray-950 p-3 rounded-lg border border-gray-800">
+      <div className="rounded-md border border-line bg-aoc-darker p-3">
         <svg
           ref={svgRef}
           viewBox={`${bounds.minX} ${bounds.minY} ${bounds.width} ${bounds.height}`}
@@ -430,7 +432,7 @@ function GraphRenderer({ data, frameIndex }: { data: GraphVisualizationData; fra
                 y1={source.y}
                 x2={target.x}
                 y2={target.y}
-                stroke={highlighted ? "#fbbf24" : "#6b7280"}
+                stroke={highlighted ? "#ffff66" : "#4a4a7a"}
                 strokeWidth={highlighted ? highlightEdgeStrokeWidth : edgeStrokeWidth}
                 opacity={highlighted ? 1 : 0.7}
               />
@@ -447,7 +449,7 @@ function GraphRenderer({ data, frameIndex }: { data: GraphVisualizationData; fra
                   cy={node.y}
                   r={highlighted ? highlightedNodeRadius : nodeRadius}
                   fill={getNodeColor(node)}
-                  stroke={highlighted ? "#fbbf24" : "#374151"}
+                  stroke={highlighted ? "#ffff66" : "#0f0f23"}
                   strokeWidth={highlighted ? highlightStrokeWidth : strokeWidth}
                 />
                 {node.label && (
@@ -470,7 +472,7 @@ function GraphRenderer({ data, frameIndex }: { data: GraphVisualizationData; fra
         </svg>
       </div>
       {frame.action && (
-        <div className="mt-2 text-xs text-gray-300">
+        <div className="mt-2 text-xs text-ink">
           <p>{frame.action}</p>
         </div>
       )}
@@ -480,7 +482,7 @@ function GraphRenderer({ data, frameIndex }: { data: GraphVisualizationData; fra
 
 function highlightClass(highlight: [number, number] | undefined, r: number, c: number) {
   const isHighlight = highlight && highlight[0] === r && highlight[1] === c;
-  return isHighlight ? "ring-2 ring-amber-400" : "";
+  return isHighlight ? "ring-2 ring-aoc-gold" : "";
 }
 
 function cellStyle(value: string, palette: GridVisualizationData["palette"]): CSSProperties {
