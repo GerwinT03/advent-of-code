@@ -7,6 +7,7 @@ import { DayCard } from "@/components/DayCard";
 import { getSolutions } from "@/lib/solutions";
 import { getYearConfig, getAvailableYears } from "@/lib/config";
 import { cn, formatTime, languageLabel } from "@/lib/utils";
+import { yearEmbedMetadata } from "@/lib/discordEmbed";
 
 function GithubIcon({ className }: { className?: string }) {
   return (
@@ -28,7 +29,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { year } = await params;
-  return { title: year };
+  return { title: year, ...yearEmbedMetadata(parseInt(year)) };
 }
 
 export default async function YearPage({ params }: PageProps) {

@@ -10,6 +10,7 @@ import { VisualizationPlayer } from "@/components/VisualizationPlayer";
 import { getSolution, getSolutions } from "@/lib/solutions";
 import { getYearConfig, getAvailableYears } from "@/lib/config";
 import { cn, padDay, solutionFilename } from "@/lib/utils";
+import { dayEmbedMetadata } from "@/lib/discordEmbed";
 
 interface PageProps {
   params: Promise<{ year: string; day: string }>;
@@ -37,7 +38,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { year, day } = await params;
   const solution = getSolution(parseInt(day), parseInt(year));
   if (!solution?.completed) return {};
-  return { title: `Day ${solution.day}: ${solution.title} (${year})` };
+  return {
+    title: `Day ${solution.day}: ${solution.title} (${year})`,
+    ...dayEmbedMetadata(parseInt(year), solution.day),
+  };
 }
 
 const LIT = "border border-aoc-green/35 bg-aoc-darker bg-[linear-gradient(150deg,rgb(0_204_0/0.22)_0%,rgb(0_204_0/0.07)_50%,rgb(0_204_0/0.02)_100%)]";
