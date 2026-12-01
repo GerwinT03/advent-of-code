@@ -45,8 +45,13 @@ mkdirSync(dayPath, { recursive: true });
 writeFileSync(join(dayPath, "index.ts"), template);
 writeFileSync(join(dayPath, "input.txt"), "");
 writeFileSync(join(dayPath, "example.txt"), "");
+writeFileSync(
+  join(dayPath, "meta.json"),
+  JSON.stringify({ title: "", stars: 0 }, null, 2) + "\n",
+);
 
 console.log(`✨ Created day ${day.toString().padStart(2, "0")} at ${dayPath}`);
 console.log(`   - index.ts`);
 console.log(`   - input.txt`);
 console.log(`   - example.txt`);
+console.log(`   - meta.json (remember to set title and stars)`);

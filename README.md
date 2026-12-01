@@ -44,3 +44,11 @@ Visit `http://localhost:3000` to view the solutions.
 ## Running Solutions
 
 See the README in each year's folder for instructions on running solutions.
+
+## Git Hooks
+
+A pre-commit hook blocks commits that stage a `meta.json` without a `title`. Enable it once per clone:
+
+```bash
+git config core.hooksPath .githooks
+```

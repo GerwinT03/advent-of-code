@@ -1,0 +1,19 @@
+#!/bin/sh
+# Block commits that stage a meta.json without a filled-in "title".
+# Enable with: git config core.hooksPath .githooks
+
+missing=""
+
+for file in $(git diff --cached --name-only --diff-filter=ACM -- '*meta.json'); do
+  # Check the staged content, not the working tree
+  if ! git show ":$file" | grep -Eq '"title"[[:space:]]*:[[:space:]]*"[^"[:space:]]'; then
+    missing="$missing
+  - $file"
+  fi
+done
+
+if [ -n "$missing" ]; then
+  echo "pre-commit: these meta.json files have no title:$missing" >&2
+  echo "Fill in \"title\" (or commit with --no-verify to skip this check)." >&2
+  exit 1
+fi
