@@ -9,6 +9,14 @@ export interface YearConfig {
 
 export const years: YearConfig[] = [
   {
+    year: 2026,
+    totalDays: 12,
+    maxStars: 24,
+    srcPath: "../2026/src",
+    language: "typescript",
+    filePattern: "ts",
+  },
+  {
     year: 2025,
     totalDays: 12,
     maxStars: 24,
@@ -26,7 +34,7 @@ export const years: YearConfig[] = [
   },
 ];
 
-export const defaultYear = 2025;
+export const defaultYear = 2026;
 
 export function getYearConfig(year: number): YearConfig | undefined {
   return years.find((y) => y.year === year);

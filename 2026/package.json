@@ -1,0 +1,20 @@
+{
+  "name": "aoc-2026",
+  "version": "1.0.0",
+  "description": "Advent of Code 2026 Solutions",
+  "type": "module",
+  "author": "GerwinT",
+  "license": "MIT",
+  "scripts": {
+    "build": "bun run tsc",
+    "day": "bun run src/run.ts",
+    "generate": "bun run src/generate.ts",
+    "benchmark": "bun run src/benchmark.ts",
+    "visualize": "bun run src/visualize.ts",
+    "test": "bun test"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "typescript": "^5.3.0"
+  }
+}

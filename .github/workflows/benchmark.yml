@@ -3,6 +3,10 @@ name: Benchmarks and Commit
 on:
   workflow_dispatch:
     inputs:
+      year:
+        description: "Year folder to benchmark"
+        required: false
+        default: "2026"
       days:
         description: "Comma/space-separated list of days to fetch (default: all present day folders)"
         required: false
@@ -16,7 +20,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: 2025
+        working-directory: ${{ inputs.year || '2026' }}
     env:
       AOC_SESSION: ${{ secrets.AOC_SESSION }}
 
@@ -65,7 +69,7 @@ jobs:
             local padded
             padded=$(printf "%02d" "$day")
             mkdir -p "src/day${padded}"
-            curl -fsSL "https://adventofcode.com/2025/day/${day}/input" \
+            curl -fsSL "https://adventofcode.com/${{ inputs.year || '2026' }}/day/${day}/input" \
               --cookie "session=${AOC_SESSION}" \
               -o "src/day${padded}/input.txt"
           }

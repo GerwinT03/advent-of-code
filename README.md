@@ -5,10 +5,12 @@ TypeScript solutions for [Advent of Code](https://adventofcode.com/) with a Next
 ## Project Structure
 
 ```
-├── 2025/              # Solutions for 2025
+├── 2026/              # Solutions for 2026
 │   └── src/
 │       ├── day01/
 │       └── ...
+├── 2025/              # Solutions for 2025
+│   └── ...
 ├── 2024/              # Solutions for 2024
 │   └── ...
 ├── web/               # Next.js website
@@ -17,7 +19,8 @@ TypeScript solutions for [Advent of Code](https://adventofcode.com/) with a Next
 
 ## Years
 
-- **[2025](./2025/)** - Current year
+- **[2026](./2026/)** - Current year
+- **[2025](./2025/)**
 - **[2024](./2024/)**
 
 ### Viewing Performance
