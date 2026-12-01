@@ -22,6 +22,12 @@ function linkButton(emoji: string, label: string, pathname: string): LinkButton 
   return { type: 2, style: 5, label, emoji: { name: emoji }, url: absoluteUrl(pathname) };
 }
 
+// Discord collapses newlines inside a component embed's Text Display (and only
+// honours "-#" at the very start), so every line gets its own Text Display.
+function textLines(lines: string[]): Component[] {
+  return lines.map((content) => ({ type: 10, content }));
+}
+
 function yearStats(year: number) {
   const solutions = getSolutions(year);
   const completed = solutions.filter((s) => s.completed);
@@ -92,14 +98,11 @@ export function buildDayEmbed(year: number, day: number): ComponentEmbed | null 
             },
           ],
         },
-        {
-          type: 10,
-          content: [
-            partLine(1, solution.stars >= 1, perf?.part1.median),
-            partLine(2, solution.stars >= 2, perf?.part2?.median),
-            `-# ${footer}`,
-          ].join("\n"),
-        },
+        ...textLines([
+          partLine(1, solution.stars >= 1, perf?.part1.median),
+          partLine(2, solution.stars >= 2, perf?.part2?.median),
+          `-# ${footer}`,
+        ]),
         { type: 14 },
         {
           type: 1,
@@ -142,7 +145,7 @@ export function buildYearEmbed(year: number): ComponentEmbed | null {
             },
           ],
         },
-        { type: 10, content: lines.join("\n") },
+        ...textLines(lines),
         { type: 14 },
         { type: 1, components: buttons },
       ],
