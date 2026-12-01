@@ -22,8 +22,9 @@ function linkButton(emoji: string, label: string, pathname: string): LinkButton 
   return { type: 2, style: 5, label, emoji: { name: emoji }, url: absoluteUrl(pathname) };
 }
 
-// Discord collapses newlines inside a component embed's Text Display (and only
-// honours "-#" at the very start), so every line gets its own Text Display.
+// Component embeds render a stricter markdown subset than chat: a single newline
+// is a soft break (joined with a space) and "-#" subtext isn't supported, so
+// every line gets its own Text Display and the footer uses italics instead.
 function textLines(lines: string[]): Component[] {
   return lines.map((content) => ({ type: 10, content }));
 }
@@ -101,7 +102,7 @@ export function buildDayEmbed(year: number, day: number): ComponentEmbed | null 
         ...textLines([
           partLine(1, solution.stars >= 1, perf?.part1.median),
           partLine(2, solution.stars >= 2, perf?.part2?.median),
-          `-# ${footer}`,
+          `*${footer}*`,
         ]),
         { type: 14 },
         {
