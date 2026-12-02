@@ -1,4 +1,22 @@
 {
   "title": "Fulminating Farmland",
-  "stars": 2
+  "stars": 2,
+  "performance": {
+    "part1": {
+      "mean": 0.0134,
+      "min": 0.0092,
+      "max": 0.0373,
+      "median": 0.0092,
+      "runs": 100
+    },
+    "part2": {
+      "mean": 0.0129,
+      "min": 0.0088,
+      "max": 0.0471,
+      "median": 0.0089,
+      "runs": 100
+    },
+    "benchmarkedAt": "2026-12-02T08:38:10.683Z",
+    "runtime": "bun 1.4.5"
+  }
 }
