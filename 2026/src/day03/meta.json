@@ -1,4 +1,22 @@
 {
   "title": "Foggy Forest",
-  "stars": 2
+  "stars": 2,
+  "performance": {
+    "part1": {
+      "mean": 1.4688,
+      "min": 1.3977,
+      "max": 2.4595,
+      "median": 1.4426,
+      "runs": 100
+    },
+    "part2": {
+      "mean": 68.4324,
+      "min": 67.6326,
+      "max": 84.1374,
+      "median": 68.0536,
+      "runs": 100
+    },
+    "benchmarkedAt": "2026-12-03T12:18:04.699Z",
+    "runtime": "bun 1.4.5"
+  }
 }
