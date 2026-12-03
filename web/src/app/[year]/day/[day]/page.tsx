@@ -197,7 +197,7 @@ export default async function DayPage({ params }: PageProps) {
       <Header totalStars={totalStars} year={year} />
 
       <main className="mx-auto grid max-w-7xl gap-6 px-4 py-6 sm:py-8 xl:grid-cols-[18.5rem_minmax(0,1fr)] xl:gap-8">
-        <aside className="flex flex-col gap-4 *:shrink-0 xl:sticky xl:top-24 xl:max-h-[calc(100dvh-7rem)] xl:self-start xl:overflow-y-auto xl:[scrollbar-width:thin]">
+        <aside className="flex flex-col gap-4 xl:self-start sidebar-sticky:sticky sidebar-sticky:top-24">
           <Link
             href={`/${year}`}
             className="inline-flex items-center gap-2 self-start text-sm text-muted transition-colors hover:text-white"

@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant sidebar-sticky (@media (width >= 80rem) and (height >= 60rem));
+
 @theme {
   --color-aoc-dark: #0f0f23;
   --color-aoc-darker: #0b0b1a;
