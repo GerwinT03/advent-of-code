@@ -1,4 +1,22 @@
 {
   "title": "Perilous Pier",
-  "stars": 2
+  "stars": 2,
+  "performance": {
+    "part1": {
+      "mean": 0.8222,
+      "min": 0.6434,
+      "max": 1.5784,
+      "median": 0.725,
+      "runs": 100
+    },
+    "part2": {
+      "mean": 6.9874,
+      "min": 6.429,
+      "max": 8.354,
+      "median": 6.9854,
+      "runs": 100
+    },
+    "benchmarkedAt": "2026-12-04T09:36:56.439Z",
+    "runtime": "bun 1.4.5"
+  }
 }
