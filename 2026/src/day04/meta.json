@@ -18,5 +18,14 @@
     },
     "benchmarkedAt": "2026-12-04T09:36:56.439Z",
     "runtime": "bun 1.4.5"
-  }
+  },
+  "visualizations": [
+    {
+      "id": "fold",
+      "title": "Shortest pattern search",
+      "description": "Wraps each example line at width p, starting from 1, until no column has two different colors.",
+      "file": "visuals/fold.json",
+      "format": "grid-frames"
+    }
+  ]
 }
