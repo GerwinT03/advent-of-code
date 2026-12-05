@@ -1,4 +1,22 @@
 {
   "title": "Rhythmic Factory",
-  "stars": 2
+  "stars": 2,
+  "performance": {
+    "part1": {
+      "mean": 0.1562,
+      "min": 0.0637,
+      "max": 0.8846,
+      "median": 0.1224,
+      "runs": 100
+    },
+    "part2": {
+      "mean": 5.883,
+      "min": 4.9197,
+      "max": 8.3531,
+      "median": 6.1488,
+      "runs": 100
+    },
+    "benchmarkedAt": "2026-12-05T10:41:29.780Z",
+    "runtime": "bun 1.4.5"
+  }
 }
