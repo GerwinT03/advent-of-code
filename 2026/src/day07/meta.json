@@ -1,4 +1,22 @@
 {
   "title": "",
-  "stars": 0
+  "stars": 0,
+  "performance": {
+    "part1": {
+      "mean": 0.2729,
+      "min": 0.1601,
+      "max": 0.994,
+      "median": 0.2574,
+      "runs": 100
+    },
+    "part2": {
+      "mean": 12.6911,
+      "min": 11.3052,
+      "max": 19.0811,
+      "median": 12.1842,
+      "runs": 100
+    },
+    "benchmarkedAt": "2026-12-07T08:29:06.694Z",
+    "runtime": "bun 1.4.5"
+  }
 }
