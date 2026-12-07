@@ -2,7 +2,7 @@ import { readFileSync } from "fs";
 import { join, dirname } from "path";
 import { fileURLToPath } from "url";
 
-const useExample = process.argv.includes("--example");
+export const useExample = process.argv.includes("--example");
 
 function getFilename(filename?: string): string {
   if (filename) return filename;
