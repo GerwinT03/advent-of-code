@@ -1,4 +1,22 @@
 {
   "title": "Obscured Airfield",
-  "stars": 2
+  "stars": 2,
+  "performance": {
+    "part1": {
+      "mean": 2.7456,
+      "min": 1.4818,
+      "max": 6.9927,
+      "median": 2.3987,
+      "runs": 100
+    },
+    "part2": {
+      "mean": 2.2143,
+      "min": 1.3631,
+      "max": 4.3151,
+      "median": 2.1716,
+      "runs": 100
+    },
+    "benchmarkedAt": "2026-12-07T08:09:28.918Z",
+    "runtime": "bun 1.4.5"
+  }
 }
