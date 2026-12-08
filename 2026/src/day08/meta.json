@@ -1,4 +1,22 @@
 {
   "title": "Word Pass",
-  "stars": 2
+  "stars": 2,
+  "performance": {
+    "part1": {
+      "mean": 0.0081,
+      "min": 0.0031,
+      "max": 0.079,
+      "median": 0.005,
+      "runs": 100
+    },
+    "part2": {
+      "mean": 0.0042,
+      "min": 0.0028,
+      "max": 0.0136,
+      "median": 0.0038,
+      "runs": 100
+    },
+    "benchmarkedAt": "2026-12-08T08:29:25.463Z",
+    "runtime": "bun 1.4.5"
+  }
 }
